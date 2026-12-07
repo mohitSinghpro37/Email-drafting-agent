@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email Drafting Agent</title>
+</head>
+<body>
+  <h1>Email Drafting Agent</h1>
+  <p>Describe the email you need. This tool only writes drafts; it cannot send email.</p>
+
+  <form method="post" action="/">
+    <textarea name="instruction" rows="4" cols="70"
+      placeholder="Ask my manager for Friday off, formal">{{ instruction }}</textarea><br>
+    <label>Tone:
+      <select name="tone">
+        {% for t in tones %}
+        <option value="{{ t }}" {% if t == tone %}selected{% endif %}>{{ t }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit">Submit</button>
+  </form>
+
+  {% if error %}<p role="alert" style="color:#b00020">{{ error }}</p>{% endif %}
+  {% if notice %}<p role="status" style="color:#1b5e20">{{ notice }}</p>{% endif %}
+
+  {% if draft %}
+  <h2>Draft</h2>
+  <form method="post" action="/save">
+    <p><label>Subject<br><input type="text" name="subject" size="70" value="{{ draft.subject }}"></label></p>
+    <p><label>Body<br><textarea name="body" rows="14" cols="70">
+{{ draft.body }}</textarea></label></p>
+    <input type="hidden" name="instruction" value="{{ instruction }}">
+    <input type="hidden" name="tone" value="{{ tone }}">
+    <button type="submit">Save draft to file</button>
+  </form>
+  {% endif %}
+</body>
+</html>
